@@ -10,6 +10,10 @@ app.use(express.json());
 
 const tasks = [];
 
+const resetTasks = () => {
+  tasks.length = 0;
+};
+
 const validateTaskPayload = (payload) => {
   if (!payload || typeof payload.title !== 'string' || !payload.title.trim()) {
     return 'Task title is required.';
@@ -56,6 +60,19 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'An unexpected error occurred.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`ToDo backend listening on http://localhost:${PORT}`);
-});
+const startServer = () =>
+  app.listen(PORT, () => {
+    console.log(`ToDo backend listening on http://localhost:${PORT}`);
+  });
+
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = {
+  app,
+  resetTasks,
+  startServer,
+  tasks,
+  validateTaskPayload
+};
